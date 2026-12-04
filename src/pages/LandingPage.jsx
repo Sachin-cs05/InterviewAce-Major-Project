@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
-  Sparkles,
   Bot,
   ArrowRight,
   Mic,
@@ -28,6 +27,7 @@ import Footer from '../components/layout/Footer';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
 import Badge from '../components/common/Badge';
+import { BrandLogoMark } from '../components/common/BrandLogo';
 
 /**
  * Modern White & Emerald Landing Page Component
@@ -91,7 +91,7 @@ export default function LandingPage() {
             {/* Left Column: Headline & CTAs */}
             <div className="lg:col-span-7 space-y-6 text-left">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold shadow-xs">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                <BrandLogoMark className="w-3.5 h-3.5 text-emerald-600" />
                 <span>AI-Powered Interview Preparation</span>
               </div>
 
@@ -433,7 +433,7 @@ export default function LandingPage() {
             Frequently Asked Questions
           </h2>
           <p className="text-slate-600 text-sm mt-3 mb-10">
-            Everything you need to know about InterviewAce major project demonstration.
+            Everything you need to know about practicing interviews with InterviewAce.
           </p>
 
           <div className="space-y-3 text-left">

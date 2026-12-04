@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
-  Sparkles,
   Bot,
   Mic,
   MicOff,
@@ -28,6 +27,7 @@ import Button from '../components/common/Button';
 import Card from '../components/common/Card';
 import Modal from '../components/common/Modal';
 import Badge from '../components/common/Badge';
+import BrandLogo from '../components/common/BrandLogo';
 
 /**
  * Live Interview Room Component (White & Emerald Theme)
@@ -363,9 +363,7 @@ export default function InterviewRoomPage() {
       {/* 1. TOP INTERVIEW HEADER */}
       <header className="h-16 bg-white border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between shrink-0 shadow-xs z-20">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-xs">
-            <Sparkles className="w-4 h-4" />
-          </div>
+          <BrandLogo size="sm" />
           <div>
             <div className="flex items-center gap-2">
               <span className="font-extrabold text-sm text-slate-900">

@@ -13,6 +13,7 @@ import {
 import { useAuthStore } from '../store/useAuthStore';
 import Button from '../components/common/Button';
 import Input from '../components/common/Input';
+import BrandLogo from '../components/common/BrandLogo';
 
 /**
  * Split-screen Login Page (White & Emerald Theme)
@@ -67,12 +68,11 @@ export default function LoginPage() {
           {/* Top Brand Logo */}
           <div className="relative z-10 flex items-center gap-3">
             <Link to="/" className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-white text-emerald-700 flex items-center justify-center shadow-md font-bold">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <span className="text-2xl font-bold tracking-tight text-white">
-                InterviewAce
-              </span>
+              <BrandLogo
+                size="lg"
+                variant="light"
+                showText
+              />
             </Link>
           </div>
 
@@ -110,7 +110,7 @@ export default function LoginPage() {
 
           {/* Bottom Project Note */}
           <div className="relative z-10 text-xs text-emerald-200 border-t border-emerald-500/40 pt-4">
-            College Major Project Demonstration • Student Prototype
+            InterviewAce • AI Mock Interview Platform
           </div>
         </div>
 
@@ -172,7 +172,6 @@ export default function LoginPage() {
                   />
                   <span>Remember me</span>
                 </label>
-                <span className="text-slate-400">Demo Prototype</span>
               </div>
 
               <Button

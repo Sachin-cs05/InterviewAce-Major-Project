@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Sparkles, Menu, X, ArrowRight, User } from 'lucide-react';
+import { Menu, X, ArrowRight, User } from 'lucide-react';
 import { useAuthStore } from '../../store/useAuthStore';
 import Button from '../common/Button';
+import BrandLogo from '../common/BrandLogo';
 
 /**
  * Public Navigation Bar for Landing and Informational Pages
@@ -19,20 +20,12 @@ export default function PublicNavbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo & Brand */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-sm shadow-emerald-600/30 group-hover:scale-105 transition-transform">
-              <Sparkles className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-lg text-slate-900 tracking-tight">
-                  Interview<span className="text-emerald-600">Ace</span>
-                </span>
-                <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  Major Project
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-500 hidden sm:block">AI Mock Interview Platform</p>
-            </div>
+            <BrandLogo
+              size="lg"
+              showText
+              subtitle="AI Mock Interview Platform"
+              iconBoxClassName="group-hover:scale-105 transition-transform"
+            />
           </Link>
 
           {/* Desktop Navigation Links */}

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
-  Sparkles,
   UserPlus,
   ArrowRight,
   AlertCircle,
@@ -15,6 +14,7 @@ import { useAuthStore } from '../store/useAuthStore';
 import Button from '../components/common/Button';
 import Input from '../components/common/Input';
 import Select from '../components/common/Select';
+import BrandLogo from '../components/common/BrandLogo';
 
 /**
  * Split-screen Signup Page (White & Emerald Theme)
@@ -78,12 +78,7 @@ export default function SignupPage() {
 
           <div className="relative z-10 flex items-center gap-3">
             <Link to="/" className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-white text-emerald-700 flex items-center justify-center shadow-md font-bold">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <span className="text-2xl font-bold tracking-tight text-white">
-                InterviewAce
-              </span>
+              <BrandLogo size="lg" variant="light" showText />
             </Link>
           </div>
 
@@ -112,7 +107,7 @@ export default function SignupPage() {
           </div>
 
           <div className="relative z-10 text-xs text-emerald-200 border-t border-emerald-500/40 pt-4">
-            College Major Project Demonstration • Student Prototype
+            InterviewAce • AI Mock Interview Platform
           </div>
         </div>
 

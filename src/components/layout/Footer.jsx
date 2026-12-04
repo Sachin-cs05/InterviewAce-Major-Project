@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Heart } from 'lucide-react';
+import { Heart } from 'lucide-react';
+import BrandLogo from '../common/BrandLogo';
 
 /**
  * Public Footer Component (White & Emerald Theme)
@@ -12,21 +13,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand info */}
           <div className="md:col-span-2 space-y-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-xs">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <span className="font-bold text-base text-slate-900 tracking-tight">
-                Interview<span className="text-emerald-600">Ace</span>
-              </span>
-            </div>
+            <BrandLogo size="sm" showText />
             <p className="text-xs text-slate-500 max-w-sm leading-relaxed">
               An intelligent, browser-based mock interview simulator built for college students to
               practice technical, HR, and behavioral interviews with real-time feedback.
             </p>
-            <div className="inline-flex items-center gap-2 text-[11px] text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 font-medium">
-              <span>Final-Year Major Project Demo</span>
-            </div>
           </div>
 
           {/* Platform Links */}
@@ -89,7 +80,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© 2026 InterviewAce • Developed by 5 Final-Year Major Project Students</p>
+          <p>© 2026 InterviewAce • AI Mock Interview Platform</p>
           <p className="flex items-center gap-1">
             Built with React, Vite & Tailwind CSS
           </p>

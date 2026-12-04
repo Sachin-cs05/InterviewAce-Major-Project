@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
-  Sparkles,
   Briefcase,
   Code2,
   Users,
@@ -23,6 +22,7 @@ import Input from '../components/common/Input';
 import Select from '../components/common/Select';
 import Textarea from '../components/common/Textarea';
 import Badge from '../components/common/Badge';
+import { BrandLogoMark } from '../components/common/BrandLogo';
 
 /**
  * Modern Create Interview Configuration Wizard (White & Emerald Theme)
@@ -142,7 +142,7 @@ export default function InterviewSetupPage() {
       {/* Header */}
       <div>
         <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold mb-2">
-          <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+          <BrandLogoMark className="w-3.5 h-3.5 text-emerald-600" />
           <span>Interview Configuration</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">

@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Sparkles,
   Video,
   VideoOff,
   Mic,
@@ -17,6 +16,7 @@ import { useInterviewStore } from '../store/useInterviewStore';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
 import Badge from '../components/common/Badge';
+import { BrandLogoMark } from '../components/common/BrandLogo';
 
 /**
  * Pre-Interview Hardware & Readiness Check Page (White & Emerald Theme)
@@ -154,7 +154,7 @@ export default function DeviceCheckPage() {
       {/* Header */}
       <div>
         <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold mb-2">
-          <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+          <BrandLogoMark className="w-3.5 h-3.5 text-emerald-600" />
           <span>Pre-Flight Readiness</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">

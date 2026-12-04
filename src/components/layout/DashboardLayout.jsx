@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Outlet, Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Sparkles,
   LayoutDashboard,
   PlayCircle,
   History,
@@ -14,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useAuthStore } from '../../store/useAuthStore';
 import ErrorBoundary from './ErrorBoundary';
+import BrandLogo from '../common/BrandLogo';
 
 /**
  * Reusable Dashboard Layout (White & Emerald Theme)
@@ -70,21 +70,11 @@ export default function DashboardLayout() {
       ) : (
         <div className="flex-1 flex flex-col md:flex-row">
           {/* Desktop Left Sidebar */}
-          <aside className="hidden md:flex flex-col w-64 bg-white border-r border-slate-200/80 shrink-0 select-none">
+          <aside className="hidden md:flex md:sticky md:top-0 md:h-screen md:self-start flex-col w-64 bg-white border-r border-slate-200/80 shrink-0 select-none">
             {/* Sidebar Brand Header */}
             <div className="h-16 flex items-center px-6 border-b border-slate-100">
               <Link to="/dashboard" className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-xs">
-                  <Sparkles className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="font-extrabold text-base tracking-tight text-slate-900">
-                    Interview<span className="text-emerald-600">Ace</span>
-                  </span>
-                  <span className="block text-[10px] text-slate-400 font-medium">
-                    AI Mock Platform
-                  </span>
-                </div>
+                <BrandLogo size="md" showText subtitle="AI Mock Platform" />
               </Link>
             </div>
 
@@ -224,12 +214,7 @@ export default function DashboardLayout() {
                 >
                   <div>
                     <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white">
-                          <Sparkles className="w-4 h-4" />
-                        </div>
-                        <span className="font-bold text-slate-900 text-sm">InterviewAce</span>
-                      </div>
+                      <BrandLogo size="sm" showText />
                       <button
                         onClick={() => setMobileOpen(false)}
                         className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"
