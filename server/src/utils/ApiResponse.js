@@ -1,6 +1,5 @@
 /**
- * Standardized success response structure for InterviewAce API.
- * Adheres to Section 11 format: { success, message, data }.
+ * Standardized success response wrapper: { success, message, data }.
  */
 export class ApiResponse {
   /**

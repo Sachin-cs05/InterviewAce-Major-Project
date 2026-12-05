@@ -11,14 +11,10 @@ import {
   Maximize,
   Minimize,
   PhoneOff,
-  Play,
   RotateCcw,
-  CheckCircle2,
   AlertTriangle,
   ArrowRight,
-  Send,
   Trash2,
-  HelpCircle,
 } from 'lucide-react';
 import { useInterviewStore } from '../store/useInterviewStore';
 import { getQuestionsForConfig } from '../data/questions';

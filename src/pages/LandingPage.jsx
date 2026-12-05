@@ -1,20 +1,15 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   Bot,
   ArrowRight,
   Mic,
   Video,
-  VideoOff,
   Award,
   CheckCircle2,
   ChevronDown,
   Volume2,
-  Brain,
-  ShieldCheck,
   History,
-  Sliders,
-  PlayCircle,
   FileQuestion,
   Users,
   Target,
@@ -46,7 +41,7 @@ export default function LandingPage() {
     },
     {
       q: 'Can I practice with both speech and text answers?',
-      a: 'Yes! InterviewAce supports voice-based speech recognition where supported by your browser, while also providing a reliable text editor fallback so you can practice seamlessly on any device.',
+      a: 'Yes! InterviewAce supports voice-based speech recognition where supported by your browser, while also providing a reliable text editor fallback so you can practice smoothly on any device.',
     },
     {
       q: 'How does camera and microphone access work?',
@@ -171,7 +166,7 @@ export default function LandingPage() {
                     </div>
                     <span className="text-xs font-bold text-slate-800 mt-2">Ace</span>
                     <span className="text-[10px] text-emerald-700 font-medium">AI Interviewer</span>
-                    <div className="flex items-center gap-1 mt-2">
+                    <div className="flex items-center justify-center gap-1 mt-2 h-7">
                       <span className="w-1 h-3 bg-emerald-500 rounded-full animate-wave-bar" style={{ animationDelay: '0ms' }} />
                       <span className="w-1 h-5 bg-emerald-600 rounded-full animate-wave-bar" style={{ animationDelay: '150ms' }} />
                       <span className="w-1 h-2 bg-emerald-400 rounded-full animate-wave-bar" style={{ animationDelay: '300ms' }} />

@@ -2,13 +2,11 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
   UserPlus,
-  ArrowRight,
   AlertCircle,
   CheckCircle2,
   Mail,
   Lock,
   User,
-  Briefcase,
 } from 'lucide-react';
 import { useAuthStore } from '../store/useAuthStore';
 import Button from '../components/common/Button';

@@ -1,15 +1,7 @@
-// import apiClient from './apiClient';
-
-/**
- * Simulates network latency for mock API calls.
- * @param {number} ms - Milliseconds to delay (default 800ms)
- * @returns {Promise<void>}
- */
 const mockDelay = (ms = 800) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
- * In-memory Mock Interview Question Banks organized by target career role.
- * Powers the smart mock interview engine before Express API integration.
+ * Role-specific mock interview question banks.
  */
 const ROLE_QUESTION_BANKS = {
   'sde-1': [
@@ -223,26 +215,7 @@ const resolveRoleKey = (role = '') => {
 const activeSessions = new Map();
 
 /**
- * Creates and initializes a new AI Mock Interview session.
- * Tailors the initial question according to the selected career role.
- * 
- * // TODO: Replace with real Express API:
- * // const formData = new FormData();
- * // formData.append('config', JSON.stringify(config));
- * // if (resumeFile) formData.append('resume', resumeFile);
- * // const response = await apiClient.post('/interview/session', formData, {
- * //   headers: { 'Content-Type': 'multipart/form-data' }
- * // });
- * // return response.data;
- * 
- * @param {Object} config - Interview configuration parameters
- * @param {string} config.role - Target job role
- * @param {string} [config.difficulty='Medium'] - 'Easy' | 'Medium' | 'Hard'
- * @param {string} [config.interviewType='Technical'] - 'Technical' | 'Behavioral' | 'System Design' | 'DSA'
- * @param {Array<string>} [config.techStack] - Technologies to focus on
- * @param {number} [config.totalQuestions=5] - Number of questions in session
- * @param {File|null} [resumeFile] - Candidate's resume file
- * @returns {Promise<{ sessionId: string, sessionConfig: Object, status: string, firstQuestion: Object, createdAt: string }>}
+ * Creates and initializes a new mock interview session tailored to the selected role.
  */
 export const createInterviewSession = async (config, resumeFile = null) => {
   await mockDelay(800);
@@ -288,21 +261,7 @@ export const createInterviewSession = async (config, resumeFile = null) => {
 };
 
 /**
- * Submits the candidate's answer (audio recording or live code snippet) for AI evaluation.
- * Tracks progress against totalQuestions and serves the next question or completes the interview.
- * 
- * // TODO: Replace with real Express API:
- * // const formData = new FormData();
- * // formData.append('sessionId', sessionId);
- * // if (audioBlob) formData.append('audio', audioBlob, 'answer.webm');
- * // if (codeSnippet) formData.append('codeSnippet', codeSnippet);
- * // const response = await apiClient.post(`/interview/${sessionId}/answer`, formData);
- * // return response.data;
- * 
- * @param {string} sessionId - Active interview session ID
- * @param {Blob|null} [audioBlob] - Recorded audio answer
- * @param {string|null} [codeSnippet] - Optional live code input
- * @returns {Promise<{ questionId: string, evaluation: Object, isInterviewComplete: boolean, isLastQuestion: boolean, nextQuestion: Object|null }>}
+ * Submits a candidate answer and serves the next question or completes the session.
  */
 export const submitUserAnswer = async (sessionId, audioBlob = null, codeSnippet = null) => {
   await mockDelay(800);
@@ -375,14 +334,7 @@ export const submitUserAnswer = async (sessionId, audioBlob = null, codeSnippet 
 };
 
 /**
- * Fetches the user's past interview records for Member 5's Dashboard.
- * Returns 4 realistic completed interview sessions.
- * 
- * // TODO: Replace with real Express API:
- * // const response = await apiClient.get('/interview/history');
- * // return response.data;
- * 
- * @returns {Promise<Array<{ sessionId: string, role: string, interviewType: string, difficulty: string, date: string, overallScore: number, status: string, durationMinutes: number, totalQuestions: number }>>}
+ * Fetches sample past interview records for the candidate dashboard.
  */
 export const getPastInterviews = async () => {
   await mockDelay(800);
@@ -436,16 +388,7 @@ export const getPastInterviews = async () => {
 };
 
 /**
- * Retrieves the comprehensive AI evaluation and feedback report for Member 5's FeedbackReport.jsx.
- * Includes overallScore, summaryFeedback, skillBreakdown (ready for Recharts RadarChart),
- * strengths, improvements, and questionFeedback.
- * 
- * // TODO: Replace with real Express API:
- * // const response = await apiClient.get(`/interview/report/${sessionId}`);
- * // return response.data;
- * 
- * @param {string} sessionId - The completed session identifier
- * @returns {Promise<Object>}
+ * Retrieves a sample interview evaluation report for the given session ID.
  */
 export const getInterviewReport = async (sessionId) => {
   await mockDelay(800);
@@ -461,11 +404,9 @@ export const getInterviewReport = async (sessionId) => {
     duration: '26 mins',
     overallScore: 87,
 
-    // Executive summary feedback for Member 5's Report
     summaryFeedback:
       'Candidate displayed strong architectural intuition, clearly conveying asynchronous execution models and React optimization patterns. Communication was methodical with proactive error analysis. Continued refinement on distributed edge cases will elevate candidate to senior-level discussions.',
 
-    // Ready for Recharts RadarChart: <Radar dataKey="score" stroke="#6366f1" fill="#6366f1" fillOpacity={0.5} />
     skillBreakdown: [
       { subject: 'Technical Accuracy', score: 88, fullMark: 100 },
       { subject: 'Problem Solving', score: 90, fullMark: 100 },
@@ -474,7 +415,6 @@ export const getInterviewReport = async (sessionId) => {
       { subject: 'Code Quality', score: 84, fullMark: 100 },
     ],
 
-    // Legacy metrics object for 100% backward-compatibility
     metrics: {
       technicalAccuracy: 88,
       communicationClarity: 86,
@@ -482,14 +422,12 @@ export const getInterviewReport = async (sessionId) => {
       codeQuality: 84,
     },
 
-    // Demonstrated Strengths
     strengths: [
       'Crisp and precise explanation of the JavaScript event loop and microtask priority mechanics.',
       'Demonstrated hands-on experience optimizing React component hierarchies with memoization and concurrent hooks.',
       'Proactive discussion of boundary conditions, API error responses, and defense-in-depth security.',
     ],
 
-    // Target areas for improvement
     improvements: [
       'Quantify performance impacts with concrete metrics (e.g. bundle size reduction, millisecond latency).',
       'Elaborate on distributed caching invalidation strategies when discussing high-throughput APIs.',
@@ -499,9 +437,8 @@ export const getInterviewReport = async (sessionId) => {
       'Quantify performance impacts with concrete metrics (e.g. bundle size reduction, millisecond latency).',
       'Elaborate on distributed caching invalidation strategies when discussing high-throughput APIs.',
       'Structure behavioral examples with explicit STAR (Situation, Task, Action, Result) boundaries.',
-    ], // Alias for backward-compatibility
+    ],
 
-    // Detailed question-by-question breakdown
     questionFeedback: [
       {
         question:
@@ -535,7 +472,6 @@ export const getInterviewReport = async (sessionId) => {
       },
     ],
 
-    // Alias for backward-compatibility with existing FeedbackReportPage.jsx
     questionBreakdowns: [
       {
         questionNumber: 1,
@@ -563,7 +499,6 @@ export const getInterviewReport = async (sessionId) => {
       },
     ],
 
-    // Transcript summary
     transcript: [
       {
         id: 't_1',

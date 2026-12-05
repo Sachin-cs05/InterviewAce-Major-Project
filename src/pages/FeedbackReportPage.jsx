@@ -1,15 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import {
-  Sparkles,
-  Award,
   CheckCircle2,
   AlertTriangle,
   ArrowRight,
-  TrendingUp,
-  Brain,
-  MessageSquare,
-  Target,
   Printer,
   ChevronDown,
   RotateCcw,

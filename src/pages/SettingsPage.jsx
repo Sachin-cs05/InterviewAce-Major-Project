@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Settings as SettingsIcon,
   Volume2,
   Sliders,
   Database,
@@ -9,13 +8,8 @@ import {
   Download,
   RotateCcw,
   LogOut,
-  CheckCircle2,
-  AlertTriangle,
   Play,
   ShieldAlert,
-  Save,
-  HelpCircle,
-  FileText,
 } from 'lucide-react';
 import Card from '../components/common/Card';
 import Button from '../components/common/Button';

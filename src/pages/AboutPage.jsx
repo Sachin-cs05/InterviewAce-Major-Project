@@ -1,8 +1,6 @@
 import React from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
-  Sparkles,
-  Users,
   Code2,
   Cpu,
   Layers,

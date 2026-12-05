@@ -1,20 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import {
   User,
-  Mail,
   Briefcase,
   GraduationCap,
   Sparkles,
   Save,
-  CheckCircle2,
   Plus,
   X,
   RotateCcw,
-  Award,
-  BarChart3,
-  Calendar,
-  Building,
-  Phone,
 } from 'lucide-react';
 import Card from '../components/common/Card';
 import Button from '../components/common/Button';

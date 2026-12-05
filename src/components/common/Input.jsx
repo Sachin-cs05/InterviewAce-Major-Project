@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useId } from 'react';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 
 /**
@@ -22,7 +22,8 @@ export default function Input({
   ...rest
 }) {
   const [showPassword, setShowPassword] = useState(false);
-  const inputId = id || name || `input-${Math.random().toString(36).substring(2, 9)}`;
+  const generatedId = useId();
+  const inputId = id || name || generatedId;
   const isPassword = type === 'password';
   const resolvedType = isPassword ? (showPassword ? 'text' : 'password') : type;
 

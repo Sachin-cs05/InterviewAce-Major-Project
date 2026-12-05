@@ -18,7 +18,7 @@ app.disable('x-powered-by');
 app.use(helmet());
 
 // CORS configuration supporting configured frontend origins
-const allowedOrigins = [env.CLIENT_URL, 'http://localhost:5173'].filter(Boolean);
+const allowedOrigins = [env.CLIENT_URL, 'http://localhost:5173', 'http://localhost:3000'].filter(Boolean);
 
 app.use(
   cors({

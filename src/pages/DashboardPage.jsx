@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
-  Sparkles,
   PlayCircle,
   Award,
   Clock,
@@ -30,7 +29,7 @@ import Card from '../components/common/Card';
 import Badge from '../components/common/Badge';
 import EmptyState from '../components/common/EmptyState';
 import Loader from '../components/common/Loader';
-import { formatDate, getScoreBadgeColor, formatDuration } from '../utils/formatters';
+import { formatDate, getScoreBadgeColor } from '../utils/formatters';
 
 /**
  * Modern Student Dashboard Page (White & Emerald Light Theme)

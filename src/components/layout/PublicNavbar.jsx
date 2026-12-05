@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Menu, X, ArrowRight, User } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { useAuthStore } from '../../store/useAuthStore';
 import Button from '../common/Button';
 import BrandLogo from '../common/BrandLogo';

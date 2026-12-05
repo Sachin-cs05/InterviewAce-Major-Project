@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { AlertCircle } from 'lucide-react';
 
 /**
@@ -20,7 +20,8 @@ export default function Textarea({
   id,
   ...rest
 }) {
-  const textareaId = id || name || `textarea-${Math.random().toString(36).substring(2, 9)}`;
+  const generatedId = useId();
+  const textareaId = id || name || generatedId;
 
   return (
     <div className={`w-full flex flex-col gap-1.5 ${containerClassName}`}>

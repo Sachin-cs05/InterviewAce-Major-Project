@@ -12,8 +12,6 @@ import {
   Download,
   PlusCircle,
   BarChart3,
-  CheckCircle2,
-  AlertCircle,
   Eye,
   FileText,
   RotateCcw,
@@ -23,8 +21,7 @@ import Button from '../components/common/Button';
 import Badge from '../components/common/Badge';
 import Modal from '../components/common/Modal';
 import EmptyState from '../components/common/EmptyState';
-import { formatDate, formatDuration, getScoreBadgeColor, getScoreTextColor } from '../utils/formatters';
-import { getPastInterviews } from '../services/interviewService';
+import { formatDate, getScoreBadgeColor, getScoreTextColor } from '../utils/formatters';
 
 /**
  * Pre-seeded mock sessions if user has no saved history yet

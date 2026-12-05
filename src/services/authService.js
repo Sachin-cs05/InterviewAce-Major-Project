@@ -1,23 +1,8 @@
-// import apiClient from './apiClient';
-
-/**
- * Simulates a network latency delay for mock API responses.
- * @param {number} ms - Milliseconds to delay (default 800ms)
- * @returns {Promise<void>}
- */
 const mockDelay = (ms = 800) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * Authenticates an existing user with email and password.
- * 
- * // TODO: Replace with real Express API:
- * // const response = await apiClient.post('/auth/login', credentials);
- * // return response.data;
- * 
- * @param {Object} credentials
- * @param {string} credentials.email - User email address
- * @param {string} credentials.password - User password
- * @returns {Promise<{ user: { id: string, name: string, email: string, targetRole: string }, token: string }>}
+ * @param {{ email: string, password: string }} credentials
  */
 export const loginUser = async (credentials) => {
   await mockDelay(800);
@@ -26,7 +11,6 @@ export const loginUser = async (credentials) => {
     throw new Error('Please provide both email and password.');
   }
 
-  // Mock successful response
   return {
     user: {
       id: 'usr_001',
@@ -40,17 +24,7 @@ export const loginUser = async (credentials) => {
 
 /**
  * Registers a new candidate account.
- * 
- * // TODO: Replace with real Express API:
- * // const response = await apiClient.post('/auth/signup', userData);
- * // return response.data;
- * 
- * @param {Object} userData
- * @param {string} userData.name - Full name of the candidate
- * @param {string} userData.email - Email address
- * @param {string} userData.password - Account password
- * @param {string} [userData.targetRole] - Desired career role (e.g. 'SDE-1')
- * @returns {Promise<{ user: { id: string, name: string, email: string, targetRole: string }, token: string }>}
+ * @param {{ name: string, email: string, password: string, targetRole?: string }} userData
  */
 export const signupUser = async (userData) => {
   await mockDelay(800);
@@ -71,13 +45,7 @@ export const signupUser = async (userData) => {
 };
 
 /**
- * Authenticates with a pre-configured demo candidate profile for rapid testing and grading.
- * 
- * // TODO: Replace with real Express API:
- * // const response = await apiClient.post('/auth/demo');
- * // return response.data;
- * 
- * @returns {Promise<{ user: { id: string, name: string, email: string, targetRole: string }, token: string }>}
+ * Authenticates with a pre-configured demo candidate profile.
  */
 export const demoLoginUser = async () => {
   await mockDelay(800);

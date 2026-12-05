@@ -75,15 +75,20 @@ export default function useSpeech() {
     (text, onEnd) => {
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
 
-      // Check user preference in settings
+      let speechRate = 1.0;
+      let speechPitch = 1.0;
+
+      // Respect user audio preferences stored by SettingsPage
       try {
         const settings = JSON.parse(localStorage.getItem('interviewace-settings') || '{}');
-        if (settings.voicePlayback === false) {
+        if (settings.voiceEnabled === false || settings.voicePlayback === false) {
           onEnd?.();
           return;
         }
+        if (settings.speechRate) speechRate = Number(settings.speechRate) || 1.0;
+        if (settings.speechPitch) speechPitch = Number(settings.speechPitch) || 1.0;
       } catch {
-        // continue
+        // ignore invalid settings JSON
       }
 
       window.speechSynthesis.cancel();
@@ -94,8 +99,8 @@ export default function useSpeech() {
       }
 
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 1.0;
-      utterance.pitch = 1.0;
+      utterance.rate = speechRate;
+      utterance.pitch = speechPitch;
       utterance.lang = 'en-US';
 
       // Pick natural English voice if available

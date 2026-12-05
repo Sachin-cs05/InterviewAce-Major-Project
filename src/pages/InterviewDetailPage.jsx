@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   Calendar,
   Clock,
-  Award,
   CheckCircle2,
   AlertCircle,
   FileText,
@@ -13,7 +12,6 @@ import {
   ChevronDown,
   ChevronUp,
   MessageSquare,
-  HelpCircle,
   Lightbulb,
 } from 'lucide-react';
 import Card from '../components/common/Card';
@@ -21,7 +19,7 @@ import Button from '../components/common/Button';
 import Badge from '../components/common/Badge';
 import ScoreRadial from '../components/common/ScoreRadial';
 import Loader from '../components/common/Loader';
-import { formatDate, formatDuration, getScoreBadgeColor, getScoreTextColor } from '../utils/formatters';
+import { formatDate, getScoreBadgeColor } from '../utils/formatters';
 import { getInterviewReport } from '../services/interviewService';
 
 /**

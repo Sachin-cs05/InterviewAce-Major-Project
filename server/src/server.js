@@ -2,23 +2,17 @@ import app from './app.js';
 import { env } from './config/env.js';
 import { connectDb, disconnectDb } from './config/db.js';
 
-/**
- * Initializes database connectivity and boots the Express HTTP listener.
- */
 const startServer = async () => {
   try {
-    // Connect to MongoDB
     console.log('[Server] Connecting to MongoDB...');
     await connectDb();
 
-    // Start listening on configured port
     const server = app.listen(env.PORT, () => {
       console.log(`[Server] InterviewAce API server listening on http://localhost:${env.PORT}`);
       console.log(`[Server] Environment: ${env.NODE_ENV} | Client Origin: ${env.CLIENT_URL}`);
       console.log(`[Server] Health check endpoint: http://localhost:${env.PORT}/api/health`);
     });
 
-    // Handle startup errors like port collision
     server.on('error', (err) => {
       if (err.code === 'EADDRINUSE') {
         console.error(`[Server Error] Port ${env.PORT} is already in use. Please choose another port.`);

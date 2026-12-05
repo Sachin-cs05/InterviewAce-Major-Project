@@ -29,16 +29,12 @@ const defaultSessionConfig = {
 };
 
 /**
- * Centralized Zustand Store for the Live Interview lifecycle.
- * Upgraded with sessionStorage persist middleware so refreshing mid-interview preserves
- * sessionId, sessionConfig, currentQuestionIndex, and transcript.
- * 
- * 100% backward-compatible with all existing actions and state properties used by Members 3 & 4.
+ * Interview session state store persisted in sessionStorage so refreshing mid-interview
+ * preserves the active session ID, configuration, question progress, and transcript.
  */
 export const useInterviewStore = create(
   persist(
     (set, get) => ({
-      // State
       status: 'IDLE',
       sessionId: null,
       sessionConfig: { ...defaultSessionConfig },
@@ -47,13 +43,6 @@ export const useInterviewStore = create(
       isMicOn: true,
       isCamOn: true,
 
-      // Actions
-
-      /**
-       * Updates or merges interview configuration settings.
-       * Used by Member 3 (InterviewSetupPage).
-       * @param {Partial<SessionConfig>} config
-       */
       setSessionConfig: (config) => {
         set((state) => ({
           sessionConfig: {
@@ -64,14 +53,7 @@ export const useInterviewStore = create(
       },
 
       /**
-       * Initializes a live interview session with generated session details.
-       * Sets sessionId, sessionConfig, status to AI_SPEAKING, currentQuestionIndex to 1,
-       * and seeds the transcript with the first question.
-       * Used by Member 4 (DeviceCheckPage & InterviewRoomPage).
-       * @param {Object} sessionData
-       * @param {string} sessionData.sessionId
-       * @param {Object} [sessionData.firstQuestion]
-       * @param {Partial<SessionConfig>} [sessionData.sessionConfig]
+       * Initializes a live interview session and seeds the transcript with the first question.
        */
       startInterview: (sessionData) => {
         const initialTranscript = [];
@@ -99,34 +81,18 @@ export const useInterviewStore = create(
         }));
       },
 
-      /**
-       * Sets the active status of the interview agent.
-       * @param {InterviewStatus} status
-       */
       setStatus: (status) => {
         set({ status });
       },
 
-      /**
-       * Updates the active question index pointer.
-       * @param {number} index
-       */
       setCurrentQuestionIndex: (index) => {
         set({ currentQuestionIndex: index });
       },
 
-      /**
-       * Increments question index to the next question.
-       */
       nextQuestion: () => {
         set((state) => ({ currentQuestionIndex: state.currentQuestionIndex + 1 }));
       },
 
-      /**
-       * Appends a new conversation entry to the live transcript.
-       * @param {'AI' | 'USER'} sender - Speaker origin
-       * @param {string} text - Message content
-       */
       addTranscriptMessage: (sender, text) => {
         const newMessage = {
           id: `msg_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
@@ -140,23 +106,16 @@ export const useInterviewStore = create(
         }));
       },
 
-      /**
-       * Toggles the user microphone mute/unmute state.
-       */
       toggleMic: () => {
         set((state) => ({ isMicOn: !state.isMicOn }));
       },
 
-      /**
-       * Toggles the user webcam enable/disable state.
-       */
       toggleCam: () => {
         set((state) => ({ isCamOn: !state.isCamOn }));
       },
 
       /**
-       * Resets the entire interview state back to its Day-1 initial state
-       * and clears persisted session data.
+       * Resets interview state back to defaults.
        */
       resetInterview: () => {
         set({

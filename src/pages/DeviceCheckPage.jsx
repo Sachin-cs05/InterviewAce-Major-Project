@@ -10,7 +10,6 @@ import {
   ArrowRight,
   ShieldCheck,
   HelpCircle,
-  FileText,
 } from 'lucide-react';
 import { useInterviewStore } from '../store/useInterviewStore';
 import Button from '../components/common/Button';
